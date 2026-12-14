@@ -1,7 +1,7 @@
 streamlit==1.41.1
 streamlit-webrtc==0.47.9
 mediapipe==0.10.21
-opencv-python-headless==4.10.0.84
+opencv-contrib-python-headless==4.10.0.86
 numpy==1.26.4
 scikit-learn==1.5.2
 av==13.1.0
