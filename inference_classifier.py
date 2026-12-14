@@ -64,9 +64,9 @@ with open(MODEL_PATH, 'rb') as f:
 
 model = model_dict['model']
 
-if getattr(model, 'n_features_in_', 42) != 42:
+if getattr(model, 'n_features_in_', 63) != 63:
     raise ValueError(
-        f"Expected 42 features, but model expects "
+        f"Expected 63 features, but model expects "
         f"{model.n_features_in_}."
     )
 
@@ -219,7 +219,7 @@ try:
                 max_y = max(y_coordinates)
 
                 # ----------------------------------
-                # Extract 42 features
+                # Extract 63 features (x, y, z per landmark)
                 # ----------------------------------
 
                 data_aux = []
@@ -231,11 +231,10 @@ try:
 
                     data_aux.append(x - min_x)
                     data_aux.append(y - min_y)
+                data_aux.append(landmark.z)
 
-                if len(data_aux) != 42:
-                    raise ValueError(
-                        "Expected 42 hand features."
-                    )
+                if len(data_aux) != 63:
+                    raise ValueError("Expected 63 hand features.")
 
                 features = np.asarray(
                     [data_aux],

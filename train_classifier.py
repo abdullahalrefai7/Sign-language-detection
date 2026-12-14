@@ -60,6 +60,11 @@ if len(data) != len(labels):
 if data.ndim != 2:
     raise ValueError("Features must be a 2D array!")
 
+if data.shape[1] != 63:
+    raise ValueError(
+        f"Expected 63 features, but dataset has {data.shape[1]}."
+    )
+
 if not np.isfinite(data).all():
     raise ValueError("Dataset contains invalid numerical values!")
 

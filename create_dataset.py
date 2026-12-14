@@ -134,7 +134,7 @@ with vision.HandLandmarker.create_from_options(options) as landmarker:
                 landmark.y for landmark in hand_landmarks
             ]
 
-            # Normalize landmarks
+            # Normalize x/y and retain MediaPipe's relative z value
             data_aux = []
 
             for landmark in hand_landmarks:
@@ -149,9 +149,10 @@ with vision.HandLandmarker.create_from_options(options) as landmarker:
                 data_aux.append(
                     y - min(y_coordinates)
                 )
+                data_aux.append(landmark.z)
 
             # Validate features
-            if len(data_aux) != 42:
+            if len(data_aux) != 63:
                 skipped_images += 1
                 continue
 

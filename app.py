@@ -34,8 +34,8 @@ def load_model():
     with MODEL_FILE.open("rb") as f:
         payload = pickle.load(f)
     model = payload["model"]
-    if getattr(model, "n_features_in_", 42) != 42:
-        raise ValueError("The saved classifier must accept exactly 42 features.")
+    if getattr(model, "n_features_in_", 63) != 63:
+        raise ValueError("The saved classifier must accept exactly 63 features.")
     return model
 
 def create_landmarker(mode):
@@ -56,7 +56,7 @@ def extract_features(hand):
     min_y = min(point.y for point in hand)
     values = []
     for point in hand:
-        values.extend((point.x - min_x, point.y - min_y))
+        values.extend((point.x - min_x, point.y - min_y, point.z))
     return np.asarray([values], dtype=np.float32)
 
 def predict(model, features):

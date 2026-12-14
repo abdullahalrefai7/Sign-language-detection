@@ -13,7 +13,7 @@ The project includes image collection, dataset processing, feature extraction, m
 1. Capture hand gesture images using OpenCV and a webcam.
 2. Organize the collected images into separate class folders.
 3. Use MediaPipe Hand Landmarker to detect 21 hand landmarks in each image.
-4. Extract and normalize X and Y coordinates to generate 42 numerical features.
+4. Extract and normalize X and Y coordinates, plus MediaPipe Z depth, to generate 63 numerical features.
 5. Save the extracted features and corresponding labels into `data.pickle`.
 6. Train a Random Forest classifier using the processed dataset.
 7. Load the trained model and detect hand gestures in real time.
@@ -75,7 +75,7 @@ The extracted dataset is saved as `data.pickle`, containing:
 - `data`: Extracted hand landmark features.
 - `labels`: Corresponding class labels.
 
-Each image is represented by 42 numerical features (21 X coordinates and 21 Y coordinates).
+Each image is represented by 63 numerical features (21 landmarks × X, Y, and Z coordinates).
 
 ## Run the Project
 
@@ -91,7 +91,7 @@ The project uses a Random Forest classifier trained on normalized hand landmark 
 
 MediaPipe Hand Landmarker is responsible for detecting the hand and extracting its 21 landmarks.
 
-The classifier receives 42 numerical features and predicts the corresponding gesture.
+The classifier receives 63 numerical features and predicts the corresponding gesture.
 
 During inference, the system also calculates prediction confidence using the classifier's `predict_proba()` method when available.
 
@@ -102,7 +102,7 @@ During inference, the system also calculates prediction confidence using the cla
 - Classifier model not found: Run `train_classifier.py` before starting inference.
 - Camera not opening: Check `CAMERA_INDEX` and make sure the webcam is available.
 - No hand detected: Make sure the hand is visible to the camera and detection confidence requirements are met.
-- Feature mismatch: Ensure that training and inference use the same 42-feature extraction process.
+- Feature mismatch: Ensure that training and inference use the same 63-feature extraction process.
 
 ## Author
 
