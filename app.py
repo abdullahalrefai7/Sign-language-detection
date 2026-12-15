@@ -1,9 +1,15 @@
 from pathlib import Path
 import pickle
+import sys
 import threading
 import time
 
 import numpy as np
+
+# model.p was serialized with NumPy 2, while MediaPipe requires NumPy < 2.
+if not hasattr(np, "_core"):
+    sys.modules["numpy._core"] = np.core
+    sys.modules["numpy._core.numeric"] = np.core.numeric
 
 import av
 import cv2
