@@ -3,8 +3,8 @@ import pickle
 import threading
 import time
 
-import av
 import sys
+
 import numpy as np
 
 # NumPy compatibility
@@ -14,6 +14,7 @@ if not hasattr(np, "_core"):
 else:
     import numpy._core.numeric
 
+import av
 import cv2
 import mediapipe as mp
 import streamlit as st
