@@ -3,16 +3,7 @@ import pickle
 import threading
 import time
 
-import sys
-
 import numpy as np
-
-# NumPy compatibility
-if not hasattr(np, "_core"):
-    sys.modules["numpy._core"] = np.core
-    sys.modules["numpy._core.numeric"] = np.core.numeric
-else:
-    import numpy._core.numeric
 
 import av
 import cv2
