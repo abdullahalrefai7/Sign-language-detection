@@ -4,9 +4,18 @@ import threading
 import time
 
 import av
+import sys
+import numpy as np
+
+# NumPy compatibility
+if not hasattr(np, "_core"):
+    sys.modules["numpy._core"] = np.core
+    sys.modules["numpy._core.numeric"] = np.core.numeric
+else:
+    import numpy._core.numeric
+
 import cv2
 import mediapipe as mp
-import numpy as np
 import streamlit as st
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
