@@ -5,3 +5,4 @@ numpy==1.26.4
 scikit-learn==1.5.2
 av==13.1.0
 pyarrow==17.0.0
+python-dateutil==2.9.0.post0
